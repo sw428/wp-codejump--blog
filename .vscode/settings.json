@@ -1,0 +1,22 @@
+// WordPress全体のフォルダをVS Codeのワークスペースとして開くと、
+// 編集対象ではないファイルまで表示され、
+// 誤編集・誤削除などの人為的ミスのリスクが高くなる。
+
+// そのため、実際に編集するテーマフォルダ `blog` だけを
+// VS Codeで開く運用にする。
+
+// ただし、`blog` だけを開くと、VS Code / Intelephense（PHP拡張機能）が
+// WordPress本体の関数定義を参照できず、
+// `wp_head()` や `add_action()` などに警告が出る場合がある。
+
+// そこで、`blog/.vscode/settings.json` に `includePaths` を設定し、
+// 作業ルートは `blog` のまま、解析上はWordPress本体のある
+// `app/public` を参照できるようにする。
+
+// この設定はVS Code / Intelephenseの解析用であり、
+// WordPress本体の動作には基本的に影響しない。
+// そのため、環境汚染リスクは低く、むしろWordPress全体を開くことによる
+// 誤操作などの人災リスクの方が高いと判断した。
+{
+  "intelephense.environment.includePaths": ["../../.."]
+}
